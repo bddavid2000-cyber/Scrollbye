@@ -6,23 +6,25 @@
 <title>Scrollbalans — hoeveel scroll jij weg?</title>
 <meta name="description" content="Een quiz met bronnen over doomscrollen, en een app-concept dat de eindeloze feed een einde geeft. Voor studenten en jongeren.">
 <meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14141A">
 <meta property="og:title" content="Scrollbalans — hoeveel scroll jij weg?">
 <meta property="og:description" content="Acht kaarten, echte cijfers met bron. Eerst raden, dan zien.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D8F34A'/%3E%3Cpath d='M16 22h32M16 34h32M16 46h16' stroke='%2314141A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C9F73A'/%3E%3Cpath d='M16 22h32M16 34h32M16 46h16' stroke='%2314141A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e0e11;--fg:#f1ede3;--mut:#a9a499;--line:rgba(241,237,227,.18);
-  --phone:#050507;--screen:#17171c;--screen-fg:#f1ede3;--post:#24242b;--post-mut:#9a968c;
-  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
-  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ink:#14141A;--paper:#F5F3EE;--lime:#C9F73A;--coral:#FF6B57;--mist:#E9E5DA;
+  --bg:#14141A;--fg:#F5F3EE;--mut:#B8B5AC;--line:rgba(245,243,238,.18);
+  --phone:#0a0a0e;--screen:#1d1d25;--screen-fg:#F5F3EE;--post:#272731;--post-mut:#A3A097;
+  --serif:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 [data-theme="light"]{
-  --bg:#f4f0e6;--fg:#15151a;--mut:#5b584f;--line:rgba(21,21,26,.2);
-  --phone:#1c1c22;--screen:#fbf9f3;--screen-fg:#15151a;--post:#ece7d9;--post-mut:#6b675d;
+  --bg:#F5F3EE;--fg:#14141A;--mut:#57544C;--line:rgba(20,20,26,.2);
+  --phone:#14141A;--screen:#F5F3EE;--screen-fg:#14141A;--post:#E9E5DA;--post-mut:#625F56;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
@@ -30,7 +32,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.02}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:-.04em;line-height:1}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
@@ -40,13 +42,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 [hidden]{display:none!important}
 
 /* nav + progress */
-#bar{position:fixed;left:0;top:0;height:3px;width:100%;background:currentColor;color:#D8F34A;transform:scaleX(0);transform-origin:0 50%;z-index:60}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;background:currentColor;color:var(--lime);transform:scaleX(0);transform-origin:0 50%;z-index:60}
 nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
-.brand{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap}
-.brand i{color:#D8F34A;font-style:italic}
-[data-theme="light"] .brand i{color:#5a7000}
+.brand{font-family:var(--serif);font-weight:700;letter-spacing:-.04em;font-size:22px;text-decoration:none;white-space:nowrap}
+.brand i{color:var(--lime);font-style:normal}
 .navr{display:flex;align-items:center;gap:10px}
+[data-theme="light"] .brand i,[data-theme="light"] h1 em,[data-theme="light"] .final .score{color:var(--ink);background:var(--lime);padding:0 .12em;border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pill{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;transition:transform .2s,background .2s;white-space:nowrap}
 button.pill:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--fg) 10%,transparent)}
 .pill b{font-variant-numeric:tabular-nums}
@@ -59,14 +61,13 @@ html.js .rv.in{opacity:1;transform:none}
 .hero{padding:44px 0 72px}
 .hero .wrap{display:grid;gap:44px;align-items:center}
 .eyebrow{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
-h1{font-size:clamp(44px,8.4vw,98px)}
-h1 em{font-style:italic;color:#D8F34A}
-[data-theme="light"] h1 em{color:#5a7000}
+h1{font-size:clamp(38px,7vw,84px)}
+h1 em{font-style:normal;color:var(--lime)}
 .lead{font-size:clamp(18px,2.2vw,22px);color:var(--mut);max-width:520px;margin:24px 0 30px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 24px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;border:2px solid transparent}
-.btn.pri{background:#D8F34A;color:#14141A}
-.btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(216,243,74,.28)}
+.btn.pri{background:var(--lime);color:#14141A}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,247,58,.28)}
 .btn.sec{border-color:var(--line)}
 .btn.sec:hover{background:color-mix(in srgb,var(--fg) 10%,transparent);transform:translateY(-2px)}
 .btn:active,.ans:active{transform:scale(.98)}
@@ -86,14 +87,14 @@ h1 em{font-style:italic;color:#D8F34A}
 .pt{font-size:13px;margin:8px 0;line-height:1.4}
 .pimg{height:86px;border-radius:11px}
 .endcard{margin:6px 0 18px;padding:26px 16px;border-radius:18px;border:2px dashed currentColor;text-align:center}
-.endcard .serif{font-size:34px}
+.endcard .serif{font-size:28px}
 .endcard p{font-size:13px;color:var(--post-mut);margin-top:6px}
 .stopcard{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:color-mix(in srgb,var(--screen) 84%,transparent);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .5s var(--ease);z-index:6}
 .stopcard.on{opacity:1}
-.stopcard .serif{font-size:44px;position:relative;display:inline-block;padding:6px 14px}
+.stopcard .serif{font-size:36px;position:relative;display:inline-block;padding:6px 14px}
 .stopcard p{font-size:13px;color:var(--post-mut);margin-top:14px}
 .float{position:absolute;z-index:7;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:12px;box-shadow:0 12px 36px rgba(0,0,0,.3)}
-.float b{font-family:var(--serif);font-size:22px;font-weight:400;display:block;line-height:1}
+.float b{font-family:var(--serif);color:var(--coral);font-size:22px;font-weight:700;display:block;line-height:1}
 
 /* marquee */
 .marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;position:relative}
@@ -101,37 +102,42 @@ h1 em{font-style:italic;color:#D8F34A}
 .marq:hover .track,.marq:focus-within .track{animation-play-state:paused}
 .track ul{display:flex;list-style:none;gap:38px;padding-right:38px}
 .track li{white-space:nowrap;font-size:15px;color:var(--mut)}
-.track li b{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--fg);margin-right:8px}
+.track li b{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--fg);margin-right:8px}
 .track li em{font-style:normal;border:1px solid var(--line);border-radius:99px;padding:0 8px;font-size:12px;margin-left:8px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* sectiekoppen */
 .pad{padding:96px 0}
 .kicker{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
-h2.big{font-size:clamp(38px,7vw,84px);max-width:900px}
+h2.big{font-size:clamp(34px,5.8vw,70px);max-width:900px}
 .sub{color:var(--mut);font-size:19px;max-width:600px;margin-top:20px}
 
 /* quizkaarten */
+.pal-lime{--c:var(--lime);--ci:var(--ink)}
+.pal-coral{--c:var(--coral);--ci:var(--ink)}
+.pal-mist{--c:var(--mist);--ci:var(--ink)}
+.pal-paper{--c:var(--paper);--ci:var(--ink)}
+[data-theme="light"] .pal-paper{--c:var(--ink);--ci:var(--paper)}
 .q{background:var(--c);color:var(--ci);min-height:100svh;display:flex;align-items:center;padding:84px 0;position:relative;overflow:hidden}
 .qin{width:100%;max-width:1000px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 .qn{font-size:14px;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
 .tag{border:1.5px solid currentColor;border-radius:99px;padding:1px 10px;font-size:12px;letter-spacing:.03em;text-transform:none;white-space:nowrap}
-.q h2{font-size:clamp(32px,5.8vw,68px);max-width:880px}
+.q h2{font-size:clamp(27px,4.6vw,54px);max-width:880px}
 .inp{margin-top:36px}
 .answers{display:grid;gap:12px;grid-template-columns:1fr}
 .ans{position:relative;text-align:left;border:2.5px solid currentColor;border-radius:20px;padding:16px 20px;font-size:18px;font-weight:500;line-height:1.3;background:transparent;transition:transform .2s,background .2s,opacity .5s;touch-action:manipulation}
-.ans:hover{background:rgba(0,0,0,.09);transform:translateY(-2px)}
+.ans:hover{background:color-mix(in srgb,var(--ci) 12%,transparent);transform:translateY(-2px)}
 .ans.drag{z-index:30;cursor:grabbing;transition:none;background:var(--c);box-shadow:0 14px 40px rgba(0,0,0,.3)}
 .ans[draggable]{cursor:grab}
 .ans.is-wrong{opacity:.28;text-decoration:line-through;text-decoration-thickness:2px}
 .ans.is-dim{opacity:.4}
-.ans.is-correct{background:rgba(0,0,0,.08)}
+.ans.is-correct{background:color-mix(in srgb,var(--ci) 12%,transparent)}
 .dz{margin-top:14px;border:2px dashed currentColor;border-radius:20px;padding:14px;text-align:center;font-size:14px;opacity:.7;transition:background .2s,opacity .2s}
-.dz.over{background:rgba(0,0,0,.14);opacity:1}
+.dz.over{background:color-mix(in srgb,var(--ci) 12%,transparent);opacity:1}
 .dz.off{display:none}
 .slider{display:grid;gap:18px}
-.slider output{font-family:var(--serif);font-size:clamp(54px,12vw,120px);line-height:1;font-variant-numeric:tabular-nums}
-.slider output small{font-size:.32em;font-family:var(--sans);font-weight:500;margin-left:8px}
+.slider output{font-family:var(--serif);font-size:clamp(46px,10vw,100px);line-height:1;font-variant-numeric:tabular-nums}
+.slider output small{font-size:.32em;font-family:var(--sans);font-weight:500;letter-spacing:0;margin-left:8px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;background:currentColor;opacity:.9;border-radius:6px}
 input[type=range]::-moz-range-track{height:6px;background:currentColor;border-radius:6px}
@@ -139,7 +145,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--c);border:4px solid currentColor}
 input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
 .go{justify-self:start;border:2.5px solid currentColor;border-radius:999px;padding:12px 26px;font-weight:700;transition:transform .2s,background .2s}
-.go:hover{background:rgba(0,0,0,.1);transform:translateY(-2px)}
+.go:hover{background:color-mix(in srgb,var(--ci) 12%,transparent);transform:translateY(-2px)}
 .resw{margin-top:34px}
 .res{opacity:0;transition:opacity .6s var(--ease)}
 .res.in{opacity:1}
@@ -147,7 +153,7 @@ input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
 .verdict span{font-weight:400}
 .guess{margin-top:6px;font-size:17px}
 .guess s{text-decoration-thickness:2px;opacity:.6}
-.bigrow{display:inline-block;position:relative;margin:20px 0 30px 14px;padding:4px 22px;font-family:var(--serif);font-size:clamp(56px,12vw,128px);line-height:1}
+.bigrow{display:inline-block;position:relative;margin:20px 0 30px 14px;padding:4px 22px;font-family:var(--serif);font-size:clamp(46px,9.5vw,104px);line-height:1}
 .bigrow .num{font-size:1em;line-height:1;display:inline-block}
 .bigrow .unit{font-size:.36em;margin-left:6px;line-height:1}
 .num.pulse,.big.pulse{animation:pulse .4s var(--ease)}
@@ -157,7 +163,7 @@ input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
 .src a{text-underline-offset:3px}
 .more{margin-top:14px}
 .plus{display:inline-flex;align-items:center;gap:10px;border:2px solid currentColor;border-radius:999px;padding:6px 16px 6px 8px;font-size:15px;font-weight:700;transition:background .2s,transform .2s}
-.plus:hover{background:rgba(0,0,0,.1)}
+.plus:hover{background:color-mix(in srgb,var(--ci) 12%,transparent)}
 .pl{width:24px;height:24px;border-radius:50%;background:var(--ci);display:grid;place-items:center;transition:transform .2s;color:var(--c);font-size:18px;line-height:1;font-weight:700}
 .plus[aria-expanded=true] .pl{transform:rotate(45deg)}
 .detail{margin-top:12px;max-width:640px;font-size:16px;border-left:3px solid currentColor;padding-left:16px}
@@ -168,7 +174,7 @@ input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
 .ring{position:absolute;pointer-events:none;overflow:visible;filter:url(#chalk)}
 .ring path,.doodle path,.uline path{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .ring path,.uline path{stroke-dasharray:1;stroke-dashoffset:1}
-.ring.on path,.uline.on path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1)}
+.ring.on path,.uline.in path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1)}
 .doodle{position:absolute;right:max(14px,4vw);top:84px;width:clamp(70px,14vw,150px);opacity:.55;filter:url(#chalk);pointer-events:none}
 html.js .doodle path{stroke-dasharray:1;stroke-dashoffset:1}
 html.js .doodle.in path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1)}
@@ -181,16 +187,16 @@ html.js .doodle.in path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cu
 /* demo */
 .demo{display:grid;gap:34px;margin-top:48px}
 .demo .col{display:flex;flex-direction:column;align-items:center;gap:14px}
-.demo h3{font-size:30px}
+.demo h3{font-size:26px}
 .counter{font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
-.counter b{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--fg)}
+.counter b{font-family:var(--serif);font-weight:700;font-size:26px;color:var(--fg)}
 .ctl{width:min(74vw,290px);display:grid;gap:6px;font-size:14px}
 .ctl input[type=range]{color:var(--fg)}
 .ctl input[type=range]::-webkit-slider-thumb{background:var(--bg)}
 .ctl input[type=range]::-moz-range-thumb{background:var(--bg)}
 .points{display:grid;gap:14px;margin-top:40px;grid-template-columns:1fr}
 .points div{border-top:1px solid var(--line);padding-top:14px}
-.points b{font-family:var(--serif);font-weight:400;font-size:26px;display:block}
+.points b{font-family:var(--serif);font-weight:700;font-size:22px;display:block}
 .points span{color:var(--mut);font-size:16px}
 
 /* jouw getal */
@@ -205,25 +211,27 @@ html.js .doodle.in path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cu
 .outs{display:grid;gap:14px}
 .out{border:2px solid var(--line);border-radius:24px;padding:20px 22px;transition:background .2s,transform .2s}
 .out:hover{background:color-mix(in srgb,var(--fg) 6%,transparent);transform:translateY(-2px)}
-.out .big{font-family:var(--serif);font-size:clamp(46px,9vw,78px);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.out .big{font-family:var(--serif);font-size:clamp(38px,7vw,62px);line-height:1;display:block;font-variant-numeric:tabular-nums}
 .out span.l{color:var(--mut);font-size:15px;display:block;margin-top:4px}
-.out.win{background:#D8F34A;color:#14141A;border-color:#D8F34A}
-.out.win span.l{color:#2d3300}
+.out.win{background:var(--lime);color:#14141A;border-color:var(--lime)}
+.out.win span.l{color:var(--ink)}
 .note{margin-top:22px;font-size:14px;color:var(--mut);max-width:640px}
 
 /* slot */
 .final{text-align:center;padding:110px 0 80px}
-.final .score{font-family:var(--serif);font-size:clamp(90px,22vw,260px);line-height:.9;color:#D8F34A}
-[data-theme="light"] .final .score{color:#5a7000}
+.final .score{display:inline-block;font-family:var(--serif);font-size:clamp(76px,18vw,210px);line-height:.9;color:var(--lime)}
 .final .verdict2{font-size:22px;max-width:560px;margin:18px auto 28px}
 .final .btns{justify-content:center}
 .toast{min-height:26px;margin-top:14px;color:var(--mut);font-size:15px}
-.last{font-size:clamp(40px,9vw,120px);margin:70px 0 10px;position:relative;display:inline-block}
+.last{font-size:clamp(32px,7vw,92px);margin:70px 0 10px;position:relative;display:inline-block}
 .src-list{max-width:760px;margin:60px auto 0;text-align:left;font-size:14px;color:var(--mut)}
 .src-list summary{cursor:pointer;font-weight:700;color:var(--fg);font-size:16px}
 .src-list ol{margin:14px 0 0 20px;display:grid;gap:8px}
 footer{padding:30px 0 60px;text-align:center;font-size:13px;color:var(--mut)}
 
+/* grote cijfers: Space Grotesk Bold, letterspacing -0.04em */
+.bigrow,.out .big,.final .score,.slider output,.last,.counter b,.points b,.float b{font-weight:700;letter-spacing:-.04em}
+.bigrow .unit{letter-spacing:0}
 @media(min-width:760px){
   .hero .wrap{grid-template-columns:1.1fr .9fr}
   .answers{grid-template-columns:1fr 1fr}
@@ -405,7 +413,7 @@ footer{padding:30px 0 60px;text-align:center;font-size:13px;color:var(--mut)}
   <div class="wrap">
     <p class="kicker rv">Je uitslag</p>
     <h2 class="rv" id="slotT" style="font-size:clamp(30px,5vw,56px)">Scrollbalans</h2>
-    <div class="score rv"><span id="finScore">0</span><span style="font-size:.4em;color:var(--mut)">/8</span></div>
+    <div class="score rv"><span id="finScore">0</span><span style="font-size:.4em;opacity:.55">/8</span></div>
     <p class="verdict2 rv" id="verdict">Doe de quiz om je uitslag te zien.</p>
     <div class="btns rv">
       <button class="btn pri" id="copy" type="button">Kopieer uitslag</button>
@@ -591,39 +599,39 @@ const SRC = {
   nji: { t: "Nederlands Jeugdinstituut, geraadpleegd december 2026 (jaar van het advies niet vermeld)", u: "https://www.nji.nl/kennis/mediaopvoeding/mediagebruik-jongeren-16-jaar-ouder" }
 };
 const Q = [
-  { c:"#D8F34A", ci:"#14141A", type:"slider", q:"Hoeveel minuten per dag zit de gemiddelde internetgebruiker wereldwijd op social media?",
+  { pal:"lime", type:"slider", q:"Hoeveel minuten per dag zit de gemiddelde internetgebruiker wereldwijd op social media?",
     min:0, max:360, step:5, start:60, unit:"min", real:141, tol:.25, tag:"Gemeten · zelfgerapporteerd", src:"dr",
     cap:"Gemiddeld per dag, wereldwijd, februari 2025. Het jaar ervoor was het 143 minuten.",
     detail:"Het zijn gemiddelden van mensen die online zijn, en ze komen uit een enquête: mensen schatten hun eigen tijd. Brazilië zat op 3 uur 49, de VS op 2 uur 16." },
-  { c:"#FF7A5C", ci:"#1A0F0C", type:"slider", q:"Hoeveel uur per dag zitten Nederlandse jongeren van 15 tot 21 jaar gemiddeld op hun mobiel?",
+  { pal:"coral", type:"slider", q:"Hoeveel uur per dag zitten Nederlandse jongeren van 15 tot 21 jaar gemiddeld op hun mobiel?",
     min:0, max:12, step:.1, start:3, unit:"uur", dec:1, real:5.4, tol:.2, tag:"Gemeten · zelfgerapporteerd", src:"mh24",
     cap:"5,4 uur per dag op de mobiel, volgens het Mediahuis Jongerenonderzoek van 2024.",
     detail:"Dit is alle mobiele tijd, niet alleen social media. Een nieuwer onderzoek van Mediahuis (2026) noemt voor jongeren ruim 5 uur smartphone en gemiddeld 3,9 uur social media per dag. Beide zijn eigen opgaven." },
-  { c:"#9B8CFF", ci:"#120E2B", type:"choice", q:"Hoeveel van de Nederlandse jongeren vindt zelf dat ze te veel op social media zitten?",
+  { pal:"paper", type:"choice", q:"Hoeveel van de Nederlandse jongeren vindt zelf dat ze te veel op social media zitten?",
     opts:["Ongeveer 1 op de 10","Ongeveer 1 op de 3","Bijna 2 op de 3","Bijna iedereen"], ok:2, text:"bijna 2 op 3",
     tag:"Mening · zelfgerapporteerd", src:"mh26",
     cap:"Bijna twee derde vindt het te veel, zo meldde Mediahuis in juli 2026.",
     detail:"In dezelfde enquête zegt meer dan een derde zich weleens verdrietig, onzeker of somber te voelen na social media, en vindt 39% dat het misschien beter was als het nooit was uitgevonden. Dat is hun ervaring. Het bewijst niet dat social media de oorzaak is." },
-  { c:"#5FD3B0", ci:"#07231B", type:"slider", q:"Hoeveel seconden blijven mensen gemiddeld op één scherm voordat ze wisselen?",
+  { pal:"lime", type:"slider", q:"Hoeveel seconden blijven mensen gemiddeld op één scherm voordat ze wisselen?",
     min:0, max:300, step:1, start:120, unit:"sec", real:47, tol:.25, tag:"Gemeten · observatie", src:"mark",
     cap:"Gemiddeld 47 seconden, over studies van 2016 tot 2020.",
     detail:"Oud cijfer ter vergelijking: in 2003 was het gemiddeld 150 seconden. Het meet hoe lang mensen op één scherm blijven, niet hoe goed je je kunt concentreren. Verband met social media: de onderzoeker zegt zelf dat het niet alleen aan techbedrijven ligt." },
-  { c:"#FFC857", ci:"#2A1B00", type:"choice", q:"Hoeveel Amerikaanse tieners (13–17) zeggen dat ze bijna constant online zijn?",
+  { pal:"mist", type:"choice", q:"Hoeveel Amerikaanse tieners (13–17) zeggen dat ze bijna constant online zijn?",
     opts:["Ongeveer 1 op de 10","Ongeveer 1 op de 4","Bijna de helft","Bijna alle tieners"], ok:2, value:46, dec:0, unit:"%",
     tag:"Gemeten · zelfgerapporteerd", src:"pew",
     cap:"46% zegt bijna constant online te zijn. Tien jaar eerder (2014–2015) was dat 24%.",
     detail:"Amerikaanse tieners, 1.391 ondervraagd. Het zijn hun eigen woorden, geen gemeten minuten, en het gaat om online zijn in het algemeen." },
-  { c:"#6FA8FF", ci:"#0A1B3A", type:"choice", q:"Studenten beperkten drie weken lang Facebook, Instagram en Snapchat tot zo'n 10 minuten per app per dag. Wat zag je, vergeleken met een groep die niets veranderde?",
+  { pal:"coral", type:"choice", q:"Studenten beperkten drie weken lang Facebook, Instagram en Snapchat tot zo'n 10 minuten per app per dag. Wat zag je, vergeleken met een groep die niets veranderde?",
     opts:["Niets merkbaars","Minder eenzaamheid en minder depressieve gevoelens","Meer eenzaamheid","Betere studieresultaten"], ok:1, value:143, dec:0, unit:" studenten",
     tag:"Experiment · loting", src:"hunt",
     cap:"143 studenten, drie weken, willekeurig verdeeld. De beperkte groep had minder eenzaamheid en depressie.",
     detail:"Dit is sterker dan een verband, want de groepen zijn geloot. Maar het is klein en kort, met studenten van één Amerikaanse universiteit. De onderzoekers noemen 30 minuten bovendien geen magische grens." },
-  { c:"#FF9EC7", ci:"#2E0A1D", type:"choice", q:"Een maand zonder Facebook. Wat deden mensen met de tijd die ze overhielden?",
+  { pal:"lime", type:"choice", q:"Een maand zonder Facebook. Wat deden mensen met de tijd die ze overhielden?",
     opts:["Ze gingen meer andere social media gebruiken","Ze keken meer tv en zagen vaker vrienden en familie","Ze gingen vooral meer werken","Ze verveelden zich en gingen terug"], ok:1, value:60, dec:0, unit:" min per dag",
     tag:"Experiment · loting", src:"all",
     cap:"Zonder Facebook hielden mensen gemiddeld zo'n uur per dag over, en ze besteedden dat vooral offline.",
     detail:"Er was ook een prijs: mensen volgden zo'n 8 minuten (15%) minder nieuws per dag en scoorden slechter op een nieuwsquiz. Hun welzijn ging licht omhoog. Dit was in de VS, vlak voor de verkiezingen van 2018, met een maand deelnemers." },
-  { c:"#EDE7D9", ci:"#14141A", type:"choice", q:"Wat is het Nederlandse advies voor maximale schermtijd per dag, buiten school, voor jongeren vanaf 12 jaar?",
+  { pal:"paper", type:"choice", q:"Wat is het Nederlandse advies voor maximale schermtijd per dag, buiten school, voor jongeren vanaf 12 jaar?",
     opts:["1 uur","2 uur","3 uur","5 uur"], ok:2, value:3, dec:0, unit:" uur",
     tag:"Advies · geen meting", src:"nji",
     cap:"Maximaal 3 uur per dag, exclusief school. Dit advies geldt ook voor 16 jaar en ouder.",
@@ -651,7 +659,7 @@ function renderCards() {
       : `<div class="slider"><output for="s${i}" id="o${i}">${nf(q.start, q.dec || 0)}<small>${q.unit}</small></output>
          <input type="range" id="s${i}" min="${q.min}" max="${q.max}" step="${q.step}" value="${q.start}" aria-label="Jouw schatting in ${q.unit}">
          <button type="button" class="go">Dit denk ik</button></div>`;
-    return `<section class="q" id="q${i}" data-i="${i}" style="--c:${q.c};--ci:${q.ci}" aria-labelledby="q${i}t">
+    return `<section class="q pal-${q.pal}" id="q${i}" data-i="${i}" aria-labelledby="q${i}t">
       <svg class="doodle wob" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="${DOODLES[i]}"/></svg>
       <div class="qin">
         <p class="qn rv">${n} / 08 <span class="tag">${q.type === "choice" ? "Kies" : "Schat"}</span></p>
