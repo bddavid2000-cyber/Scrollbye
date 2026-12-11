@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/film.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -67,18 +68,106 @@
     </div>
   </section>
 
-  <!-- 2 t/m 6 · volgen na de eerste check -->
-  <section class="todo" aria-label="Volgende scènes">
-    <div class="todo-in">
-      <p class="kicker">Nog in aanbouw</p>
-      <ol class="next">
-        <li><b>Noor</b>, in de trein. Haar halte gaat voorbij.</li>
-        <li><b>Daan</b>, op een feest. De kamer lacht achter hem.</li>
-        <li><b>Mila</b>, in de collegezaal. Haar notities blijven leeg.</li>
-        <li><b>De optelsom</b>. Jouw eigen getal.</li>
-        <li><b>De ommekeer</b>. Sam, 02:13, opnieuw.</li>
-      </ol>
-      <p class="end">Dit was het begin van de pagina.</p>
+  <!-- 2 · Noor -->
+  <section class="scene" id="s2" data-scene="2" aria-labelledby="t2">
+    <div class="stage">
+      <img class="still" src="assets/still-2.jpg" alt="Een nachttrein. Rijen hoofden, allemaal omlaag, elk in een blauwe gloed van een scherm. Buiten schieten lichten voorbij." width="1280" height="720" loading="lazy">
+      <div class="beat low" data-from=".04" data-to=".3">
+        <p class="who">Noor <span>verzonnen persoon</span></p>
+        <h2 id="t2" class="h2">23:40. Laatste trein naar huis.</h2>
+      </div>
+      <div class="beat low" data-from=".32" data-to=".54"><p class="h2">Iedereen kijkt omlaag.<br>Zij ook.</p></div>
+      <div class="beat low" data-from=".56" data-to=".78"><p class="h2">Haar halte gaat voorbij.</p></div>
+      <div class="beat low fact" data-from=".8" data-to=".98">
+        <p class="h3">Ruim een derde van de jongeren voelt zich verdrietig of onzeker door social media. Bijna twee derde vindt dat ze er te veel op zitten.</p>
+        <p class="src">Bron: Mediahuis, jongerenonderzoek, persbericht 2 juli 2026 (via Emerce). Dit zegt hoe jongeren het zelf ervaren, niet dat social media de oorzaak is. <a href="https://www.emerce.nl/?p=6954819" rel="noopener" target="_blank">Bekijk</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Daan -->
+  <section class="scene" id="s3" data-scene="3" aria-labelledby="t3">
+    <div class="stage">
+      <img class="still" src="assets/still-3.jpg" alt="Een feest in warm licht, mensen dansen en lachen. Vooraan een telefoon met vakantiefoto's van iemand anders." width="1280" height="720" loading="lazy">
+      <div class="beat low" data-from=".04" data-to=".3">
+        <p class="who">Daan <span>verzonnen persoon</span></p>
+        <h2 id="t3" class="h2">00:30. Het feest is op zijn hoogtepunt.</h2>
+      </div>
+      <div class="beat low" data-from=".32" data-to=".56"><p class="h2">Hij kijkt naar het weekend van iemand anders.</p></div>
+      <div class="beat low" data-from=".58" data-to=".78"><p class="h2">Achter hem lacht de kamer.<br>Hij hoort het niet.</p></div>
+      <div class="beat low fact" data-from=".8" data-to=".98">
+        <p class="h3">46% van de Amerikaanse tieners zegt bijna constant online te zijn. In 2014–15 was dat 24%.</p>
+        <p class="src">Bron: Pew Research Center, december 2024 (enquête onder 1.391 tieners in de VS, sept.–okt. 2024). Cijfer uit de VS, niet uit Nederland. <a href="https://www.pewresearch.org/internet/2024/12/12/teens-social-media-and-technology-2024/" rel="noopener" target="_blank">Bekijk</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Mila -->
+  <section class="scene" id="s4" data-scene="4" aria-labelledby="t4">
+    <div class="stage">
+      <img class="still" src="assets/still-4.jpg" alt="Een collegezaal met een projectiescherm. Op de bank ligt een leeg schrift, eronder licht een telefoon op." width="1280" height="720" loading="lazy">
+      <div class="beat low" data-from=".04" data-to=".3">
+        <p class="who">Mila <span>verzonnen persoon</span></p>
+        <h2 id="t4" class="h2">10:15. Hoorcollege, tweede uur.</h2>
+      </div>
+      <div class="beat low" data-from=".32" data-to=".56"><p class="h2">Ze checkt even iets.</p></div>
+      <div class="beat low" data-from=".58" data-to=".78"><p class="h2">Haar schrift blijft leeg.</p></div>
+      <div class="beat low fact" data-from=".8" data-to=".98">
+        <p class="h3">Gemiddeld 47 seconden houden we onze aandacht bij één scherm voordat we wisselen. In 2003 was dat nog 150 seconden.</p>
+        <p class="src">Bron: Gloria Mark (UC Irvine) in UC Newsroom, 2024; metingen 2016–2020. Het cijfer van 2003 is oud. <a href="https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024" rel="noopener" target="_blank">Bekijk</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Jouw getal -->
+  <section class="scene" id="s5" data-scene="5" aria-labelledby="t5">
+    <div class="stage">
+      <img class="still" src="assets/still-5.jpg" alt="De aarde van veraf, vol blauwe lichtjes." width="1280" height="720" loading="lazy">
+      <div class="beat center calc" data-from=".04" data-to="1">
+        <p class="kicker">Vier mensen. En jij?</p>
+        <h2 id="t5" class="h2">Jouw getal.</h2>
+        <div class="ctrls">
+          <label>Leeftijd <output id="ageOut">20</output>
+            <input id="age" type="range" min="14" max="40" step="1" value="20"></label>
+          <label>Uur per dag op je telefoon <output id="hoursOut">3,5</output>
+            <input id="hours" type="range" min=".5" max="8" step=".5" value="3.5"></label>
+        </div>
+        <div class="outs">
+          <p><b id="oWeeks">–</b><span>wakkere weken per jaar</span></p>
+          <p><b id="oEC">–</b><span>studiepunten aan tijd per jaar (<span id="oStudy">–</span> studiejaar)</span></p>
+          <p><b id="oLife">–</b><span>weken tot je 80 bent, nog <span id="oYears">–</span> jaar</span></p>
+        </div>
+        <p class="src">Aannames: 16 wakkere uren per dag, 1 EC = 28 uur, een studiejaar = 60 EC, leeftijd 80. Ter vergelijking: 15- tot 21-jarigen zitten gemiddeld 5,4 uur per dag op hun mobiel (Mediahuis Jongerenonderzoek 2024, aangehaald in Kamerstuk 36719).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · De ommekeer -->
+  <section class="scene" id="s6" data-scene="6" aria-labelledby="t6">
+    <div class="stage">
+      <img class="still" src="assets/still-6.jpg" alt="Sams telefoon toont in lime: Je bent bij. Dat was alles van je vrienden." width="1280" height="720" loading="lazy">
+      <div class="beat low" data-from=".03" data-to=".14">
+        <p class="who">Sam <span>verzonnen persoon</span></p>
+        <h2 id="t6" class="h2">02:13. Dezelfde nacht. Een andere feed.</h2>
+      </div>
+      <div class="beat low" data-from=".16" data-to=".3"><p class="h2 lime">Je bent bij.</p></div>
+      <div class="beat low" data-from=".32" data-to=".5"><p class="h2">Mila: "Slaap je al?"</p></div>
+      <div class="beat low" data-from=".52" data-to=".68"><p class="h2">Nu wel.</p></div>
+      <div class="beat center" data-from=".8" data-to="1"><p class="big">Eén lichtje<br>minder.</p></div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="tf">
+    <div class="final-in">
+      <h2 id="tf" class="end">Dit was de hele pagina.</h2>
+      <p class="lead left"><span data-app>Unfeed</span> is een idee voor social media zonder eindeloze feed: berichten en vrienden blijven, Reels en Shorts gaan weg, en je volgfeed heeft een einde. Wil je het als eerste proberen?</p>
+      <form class="wl" id="wl" novalidate>
+        <label class="sr" for="wlMail">E-mailadres</label>
+        <input id="wlMail" type="email" required placeholder="jij@voorbeeld.nl" autocomplete="email">
+        <button type="submit">Zet me op de wachtlijst</button>
+      </form>
+      <p class="wlmsg" id="wlMsg" role="status"></p>
+      <p class="back"><a href="../">Doe de quiz</a></p>
     </div>
   </section>
 
@@ -87,7 +176,7 @@
 <footer class="foot">
   <p>De personen in deze film en hun avonden zijn verzonnen. De cijfers zijn echt en hebben een bron.</p>
   <p>Voelt scrollen zwaar? Praat erover met iemand die je vertrouwt of met je huisarts. Je kunt ook anoniem bellen of chatten met 113 Zelfmoordpreventie: 0800-0113 of <a href="https://www.113.nl" rel="noopener" target="_blank">113.nl</a>.</p>
-  <p><a href="../">← Terug naar de quiz</a></p>
+  <p>3D-hand: generic-hand van WebXR Input Profiles (MIT-licentie, © 2019 Amazon). Three.js (MIT).</p>
 </footer>
 
 <noscript><style>.beat{opacity:1!important}</style></noscript>
