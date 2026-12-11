@@ -219,7 +219,8 @@ h2.big em{font-style:normal;color:var(--lime)}
 .card.answered h2{font-size:clamp(19px,2.8vw,26px)}
 .inp{margin-top:26px}
 .answers{display:grid;gap:10px;grid-template-columns:1fr}
-.ans{position:relative;text-align:left;border:2.5px solid currentColor;border-radius:18px;padding:13px 18px;font-size:17px;font-weight:500;line-height:1.3;transition:transform .2s,background .2s,opacity .5s;touch-action:manipulation}
+.ans{position:relative;text-align:left;border:2.5px solid currentColor;border-radius:18px;padding:13px 18px;font-size:17px;font-weight:500;line-height:1.3;transition:transform .2s,background .2s,opacity .5s;touch-action:pan-y}
+.card *{touch-action:pan-y}
 .ans:hover{background:color-mix(in srgb,var(--ci) 10%,transparent);transform:translateY(-2px)}
 .ans.drag{z-index:30;cursor:grabbing;transition:none;background:var(--c);box-shadow:0 14px 40px rgba(0,0,0,.3)}
 .ans.is-wrong{opacity:.28;text-decoration:line-through;text-decoration-thickness:2px}
@@ -999,7 +1000,8 @@ let sw = null, swallowClick = false;
 deck.addEventListener("pointerdown", e => {
   const c = e.target.closest(".card");
   if (!c || !c.classList.contains("is-cur") || e.button) return;
-  if (e.target.closest("button,a,input,summary,.ans,.detail")) return;
+  if (e.target.closest("input,select,textarea")) return;
+  if (e.pointerType === "mouse" && e.target.closest(".ans,a,summary")) return;
   sw = { c, x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, on: false, dx: 0 };
 });
 addEventListener("pointermove", e => {
