@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DOOMSCROLL · een film over scrollen</title>
+<meta name="description" content="Eén nacht. Vier verzonnen mensen. Eén duim. Een scroll-film over doomscrollen.">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/film.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#s1">Sla de aarde over</a>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<div class="haze" id="haze" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Terug naar de hoofdpagina"><span data-film>DOOMSCROLL</span></a>
+  <span class="tag">verzonnen personen · echte cijfers</span>
+</header>
+
+<main id="film">
+
+  <!-- 0 · De aarde -->
+  <section class="scene" id="s0" data-scene="0" aria-labelledby="t0">
+    <div class="stage">
+      <img class="still" src="assets/still-0.jpg" alt="De aarde bij nacht, bezaaid met kleine blauwe lichtjes. Elk lichtje is een scherm." width="1280" height="720">
+      <div class="beat center" data-from="0" data-to=".16">
+        <p class="kicker">Een film over scrollen</p>
+        <h1 id="t0" class="title" data-film>DOOMSCROLL</h1>
+        <p class="lead">Eén nacht. Vier mensen. Eén duim.</p>
+        <p class="hint" aria-hidden="true">Scroll om te beginnen</p>
+      </div>
+      <div class="beat center" data-from=".18" data-to=".62">
+        <p class="num"><span id="count">141</span><small> minuten</small></p>
+        <p class="lead">Zo lang zit een mens per dag gemiddeld op social media, wereldwijd.</p>
+        <p class="src">Bron: DataReportal / We Are Social / Hootsuite via Statista, feb. 2025. <a href="https://www.statista.com/statistics/433871/daily-social-media-usage-worldwide/" rel="noopener" target="_blank">Bekijk</a></p>
+      </div>
+      <div class="beat center" data-from=".64" data-to=".86">
+        <p class="big">Elk lichtje<br>is een scherm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 · Sam -->
+  <section class="scene" id="s1" data-scene="1" aria-labelledby="t1">
+    <div class="stage">
+      <img class="still" src="assets/still-1.jpg" alt="Een donkere slaapkamer. Een telefoon licht blauw op boven het dekbed, een duim schuift omhoog. Op het nachtkastje staat de klok op 02:13." width="1280" height="720">
+      <div class="beat low" data-from=".04" data-to=".34">
+        <p class="who">Sam <span>verzonnen persoon</span></p>
+        <h2 id="t1" class="h2"><span class="clock" id="clockTxt">02:13</span>. Over zes uur heeft hij tentamen.</h2>
+      </div>
+      <div class="beat low" data-from=".36" data-to=".64">
+        <p class="h2">"Alleen even de tijd checken."</p>
+      </div>
+      <div class="beat low" data-from=".66" data-to=".96">
+        <p class="h2">Hij zoekt niets.<br>Hij wacht op iets dat nooit komt.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 t/m 6 · volgen na de eerste check -->
+  <section class="todo" aria-label="Volgende scènes">
+    <div class="todo-in">
+      <p class="kicker">Nog in aanbouw</p>
+      <ol class="next">
+        <li><b>Noor</b>, in de trein. Haar halte gaat voorbij.</li>
+        <li><b>Daan</b>, op een feest. De kamer lacht achter hem.</li>
+        <li><b>Mila</b>, in de collegezaal. Haar notities blijven leeg.</li>
+        <li><b>De optelsom</b>. Jouw eigen getal.</li>
+        <li><b>De ommekeer</b>. Sam, 02:13, opnieuw.</li>
+      </ol>
+      <p class="end">Dit was het begin van de pagina.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>De personen in deze film en hun avonden zijn verzonnen. De cijfers zijn echt en hebben een bron.</p>
+  <p>Voelt scrollen zwaar? Praat erover met iemand die je vertrouwt of met je huisarts. Je kunt ook anoniem bellen of chatten met 113 Zelfmoordpreventie: 0800-0113 of <a href="https://www.113.nl" rel="noopener" target="_blank">113.nl</a>.</p>
+  <p><a href="../">← Terug naar de quiz</a></p>
+</footer>
+
+<noscript><style>.beat{opacity:1!important}</style></noscript>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="module" src="js/film.js"></script>
+</body>
+</html>
